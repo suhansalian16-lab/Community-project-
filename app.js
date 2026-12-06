@@ -28,6 +28,7 @@ var cacheUpdateFailed = false;
 var cacheUnavailable = false;
 var lastFocusedElement = null;
 var staleAfterDays = 14;
+var formError = document.getElementById('form-error');
 
 function isStale(checkedAt) {
   if (!checkedAt) return true;
@@ -421,6 +422,13 @@ form.addEventListener('submit', function(e) {
     return;
   }
 
+  formError.hidden = true;
+  formError.textContent = '';
+  var invalidControls = form.querySelectorAll('[aria-invalid="true"]');
+  for (var clearIndex = 0; clearIndex < invalidControls.length; clearIndex++) {
+    invalidControls[clearIndex].setAttribute('aria-invalid', 'false');
+  }
+
   var profile = {
     age: parseInt(document.getElementById('age').value),
     gender: document.getElementById('gender').value,
@@ -457,11 +465,50 @@ form.addEventListener('reset', function() {
     resultsList.textContent = '';
     resultsSummary.textContent = '';
     noResults.style.display = 'none';
+    formError.hidden = true;
+    formError.textContent = '';
+    var ariaInvalidControls = form.querySelectorAll('[aria-invalid="true"]');
+    for (var clearIndex = 0; clearIndex < ariaInvalidControls.length; clearIndex++) {
+      ariaInvalidControls[clearIndex].setAttribute('aria-invalid', 'false');
+    }
+    dataStatus.setAttribute('role', 'status');
+    dataStatus.textContent = uiText('form.clearStatus', 'Profile cleared. No profile details are stored.');
     if (modalBg) closeModal();
     for (var index = 0; index < filterBtns.length; index++) {
       filterBtns[index].classList.toggle('active', filterBtns[index].getAttribute('data-filter') === 'All');
     }
   }, 0);
+});
+
+form.addEventListener('invalid', function(event) {
+  var control = event.target;
+  if (!control || !control.matches || !control.matches('input, select')) return;
+  control.setAttribute('aria-invalid', 'true');
+  formError.textContent = uiText(
+    'form.error',
+    'Please complete the required fields with valid values before checking schemes.'
+  );
+  formError.hidden = false;
+}, true);
+
+form.addEventListener('input', function(event) {
+  if (event.target && event.target.setAttribute) {
+    event.target.setAttribute('aria-invalid', 'false');
+  }
+  if (!form.querySelector('[aria-invalid="true"]')) {
+    formError.hidden = true;
+    formError.textContent = '';
+  }
+});
+
+form.addEventListener('change', function(event) {
+  if (event.target && event.target.setAttribute) {
+    event.target.setAttribute('aria-invalid', 'false');
+  }
+  if (!form.querySelector('[aria-invalid="true"]')) {
+    formError.hidden = true;
+    formError.textContent = '';
+  }
 });
 
 // Show results

@@ -11,6 +11,23 @@ body {
   line-height: 1.6;
 }
 
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background: #fff;
+  color: #145a85;
+  border: 2px solid #145a85;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 /* Header */
 header {
   background: #2c3e50;
@@ -123,6 +140,22 @@ main {
 .form-group select:focus {
   outline: none;
   border-color: #3498db;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"] {
+  border: 2px solid #b42318;
+  background: #fff7f7;
+}
+
+.form-error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 4px solid #b42318;
+  background: #fff1f0;
+  color: #7a271a;
+  font-size: 0.88rem;
+  font-weight: bold;
 }
 
 .submit-btn {

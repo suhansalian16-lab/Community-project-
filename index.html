@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#eligibility-form" data-i18n="accessibility.skip">Skip to the eligibility form</a>
 
   <header>
     <h1 data-i18n="header.title">🎓 Scholarship & Scheme Checker</h1>
@@ -22,11 +23,11 @@
   <main>
     <section class="form-section">
       <h2 data-i18n="form.title">Enter Your Details</h2>
-      <form id="eligibility-form" autocomplete="off">
+      <form id="eligibility-form" autocomplete="off" aria-describedby="profile-privacy form-error">
         <div class="form-row">
           <div class="form-group">
             <label for="age" data-i18n="field.age">Age</label>
-            <input type="number" id="age" placeholder="e.g. 20" data-i18n-placeholder="placeholder.age" min="0" max="100" required>
+            <input type="number" id="age" placeholder="e.g. 20" data-i18n-placeholder="placeholder.age" min="0" max="100" required aria-describedby="form-error">
           </div>
         </div>
 
@@ -100,9 +101,10 @@
         </div>
 
         <p id="data-status" role="status" aria-live="polite">Loading scholarship information...</p>
+        <p id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
         <button type="submit" class="submit-btn" data-i18n="form.submit" disabled>🔍 Find Matching Schemes</button>
         <button type="reset" id="clear-profile" class="clear-btn" data-i18n="form.clear">Clear profile</button>
-        <p class="privacy-note" data-i18n="form.privacy">Your answers are processed in this page and are not sent to a server or stored by this app. Use Clear profile to remove them.</p>
+        <p id="profile-privacy" class="privacy-note" data-i18n="form.privacy">Your answers are processed in this page and are not sent to a server or stored by this app. Use Clear profile to remove them.</p>
       </form>
     </section>
 
